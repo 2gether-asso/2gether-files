@@ -42,9 +42,9 @@ FROM app_build_base AS app_build_dev
 
 # Copy app build configuration
 COPY --link \
-	./app/package.json \
-	./app/pnpm-lock.yaml \
-	./app/pnpm-workspace.yaml \
+	./package.json \
+	./pnpm-lock.yaml \
+	./pnpm-workspace.yaml \
 	./
 
 # Install app development dependencies
@@ -89,7 +89,7 @@ ENV NODE_ENV=development
 COPY --link --from=app_build_dev --chown="${UID}:0" /app/node_modules ./node_modules
 
 # Copy source code
-COPY --link --chown="${UID}:0" ./app .
+COPY --link --chown="${UID}:0" . .
 RUN mkdir -p ./.astro && chown -R "${UID}:0" ./.astro
 
 # Create user 'user' in group 'root'
@@ -127,7 +127,7 @@ ENV NODE_ENV=production
 COPY --link --from=app_build_dev --chown="${UID}:0" /app/node_modules ./node_modules
 
 # Copy source code
-COPY --link --chown="${UID}:0" ./app .
+COPY --link --chown="${UID}:0" . .
 
 # Set client environment variables
 ARG GITHUB_REPOSITORY_URL=""
