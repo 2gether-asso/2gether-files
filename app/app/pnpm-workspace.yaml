@@ -1,4 +1,0 @@
-# Skip these build scripts: the app builds without them
-allowBuilds:
-  "@parcel/watcher": false
-  esbuild: false
