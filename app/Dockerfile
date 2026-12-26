@@ -115,7 +115,7 @@ CMD [ "sh", "-c", "npm run dev -- --host --port \"${PORT}\"" ]
 # --
 # Prod build image
 
-FROM app_base AS app_prod_build
+FROM app_build_base AS app_prod_build
 
 ARG UID
 
