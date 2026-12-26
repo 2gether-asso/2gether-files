@@ -44,6 +44,7 @@ FROM app_build_base AS app_build_dev
 COPY --link \
 	./app/package.json \
 	./app/pnpm-lock.yaml \
+	./app/pnpm-workspace.yaml \
 	./
 
 # Install app development dependencies

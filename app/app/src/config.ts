@@ -14,7 +14,7 @@ export const i18n: I18nConfig = {
 	fallback: {},
 	routing: {
 		prefixDefaultLocale: false,
-		redirectToDefaultLocale: true,
+		redirectToDefaultLocale: false,
 		fallbackType: 'rewrite',
 	},
 }
